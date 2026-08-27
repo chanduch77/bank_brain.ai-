@@ -1,0 +1,25 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>Operator Queue</h1>
+<p class="muted">Runs paused for a human decision (brief Section 3.6). Only runs opened by this
+Console process show a live, controllable session -- see the note on each entry.</p>
+<div class="card">
+  {% if interventions %}
+  <table>
+    <tr><th>Run</th><th>Capability</th><th>Step</th><th>State</th><th>Why</th><th></th></tr>
+    {% for r in interventions %}
+    <tr>
+      <td>{{ r.run_id }}</td>
+      <td>{{ r.capability }}</td>
+      <td>{{ r.step_id or '—' }}</td>
+      <td><span class="pill {{ 'risky' if r.state.value != 'human_in_control' else 'approved' }}">{{ r.state.value }}</span></td>
+      <td class="muted">{{ r.why_stopped }}</td>
+      <td><a class="btn outline" href="/queue/{{ r.run_id }}">Open</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p>No open interventions.</p>
+  {% endif %}
+</div>
+{% endblock %}

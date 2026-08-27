@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head><title>Customer Profile</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Customer Profile</td></tr>
+<tr><td>
+
+{% if denied %}
+  <p class="err">Access denied: region not authorized.</p>
+{% else %}
+  <p>
+    <a class="tab {{ 'tabActive' if tab=='profile' }}" href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId ~ '&tab=profile') }}">Profile</a>
+    <a class="tab {{ 'tabActive' if tab=='accounts' }}" href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId ~ '&tab=accounts') }}">Accounts</a>
+    <a class="tab {{ 'tabActive' if tab=='products' }}" href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId ~ '&tab=products') }}">Products</a>
+    <a class="tab {{ 'tabActive' if tab=='notes' }}" href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId ~ '&tab=notes') }}">Notes</a>
+  </p>
+
+  {% if c.IsActiveMember == 0 %}
+    <p class="warn">ACCOUNT INACTIVE &mdash; reactivate before servicing.</p>
+  {% endif %}
+  {% if c._closed %}
+    <p class="warn">ACCOUNT CLOSED.</p>
+  {% endif %}
+  {% if c._dormant_flagged %}
+    <p class="warn">FLAGGED DORMANT.</p>
+  {% endif %}
+
+  {% if tab == 'profile' %}
+    <table class="lcFrame">
+      <tr><td>Cust #</td><td>{{ c.CustomerId }}</td></tr>
+      <tr><td>Name</td><td>{{ c.Surname }}</td></tr>
+      <tr><td>Region</td><td>{{ c.Geography }}</td></tr>
+      <tr><td>Gender</td><td>{{ c.Gender }}</td></tr>
+      <tr><td>Age</td><td>{{ c.Age }}</td></tr>
+      <tr><td>Tenure (yrs)</td><td>{{ c.Tenure }}</td></tr>
+      <tr><td>Credit Score</td><td>{{ c.CreditScore }}</td></tr>
+      <tr><td>Active Member</td><td>{{ 'Yes' if c.IsActiveMember else 'No' }}</td></tr>
+    </table>
+  {% elif tab == 'accounts' %}
+    <table class="lcFrame">
+      <tr><td>Balance</td><td>${{ '%.2f'|format(c.Balance) }}</td></tr>
+      <tr><td>Estimated Salary</td><td>${{ '%.2f'|format(c.EstimatedSalary) }}</td></tr>
+      <tr><td>Has Credit Card</td><td>{{ 'Yes' if c.HasCrCard else 'No' }}</td></tr>
+    </table>
+  {% elif tab == 'products' %}
+    <table class="lcFrame">
+      <tr><td># of Products</td><td>{{ c.NumOfProducts }}</td></tr>
+    </table>
+  {% elif tab == 'notes' %}
+    <table class="lcFrame">
+      {% if c._retention_offers %}
+        {% for o in c._retention_offers %}
+          <tr><td>{{ o.confirmation_id }}</td><td>{{ o.offer_type }} &mdash; {{ o.note }}</td></tr>
+        {% endfor %}
+      {% else %}
+        <tr><td>No notes on file.</td></tr>
+      {% endif %}
+    </table>
+  {% endif %}
+
+  <p>
+    <a href="{{ turl(tid, '/cust/retain.asp?id=' ~ c.CustomerId) }}">Retention Actions</a> |
+    <a href="{{ turl(tid, '/cust/dormant.asp?id=' ~ c.CustomerId) }}">Flag Dormant</a> |
+    <a href="{{ turl(tid, '/cust/close.asp?id=' ~ c.CustomerId) }}">Close Account</a>
+  </p>
+{% endif %}
+
+</td></tr>
+</table>
+</body>
+</html>

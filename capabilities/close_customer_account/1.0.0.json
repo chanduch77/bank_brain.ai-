@@ -1,0 +1,277 @@
+{
+  "name": "close_customer_account",
+  "version": "1.0.0",
+  "description": "Log in, find a customer, and permanently close their account. Irreversible -- always gated for confirmation.",
+  "created_from_run_id": "hand_authored",
+  "created_at": "2026-08-27T04:51:11.902421Z",
+  "target": {
+    "app_id": "legacycore",
+    "tenant_id": "bank-a",
+    "entry_url_pattern": "http://127.0.0.1:8000/login.asp"
+  },
+  "inputs": {
+    "username": {
+      "type": "string",
+      "required": false,
+      "description": "Teller login; defaults to the configured service account.",
+      "pii": false
+    },
+    "password": {
+      "type": "string",
+      "required": false,
+      "description": "Teller password; defaults to the configured service account.",
+      "pii": false
+    },
+    "customer_id": {
+      "type": "string",
+      "required": true,
+      "description": "Customer number to close.",
+      "pii": false,
+      "example": "15792365"
+    }
+  },
+  "outputs": {},
+  "steps": [
+    {
+      "id": "nav_login",
+      "action": "navigate",
+      "description": "Go to the LegacyCore login screen",
+      "value": "http://127.0.0.1:8000/login.asp",
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "type_user",
+      "action": "type",
+      "description": "Enter the teller ID",
+      "target": {
+        "strategies": [
+          {
+            "kind": "dom_path",
+            "dom_path": "input[name=txtUser]"
+          }
+        ]
+      },
+      "value": {
+        "param": "username"
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "type_pass",
+      "action": "type",
+      "description": "Enter the teller password",
+      "target": {
+        "strategies": [
+          {
+            "kind": "dom_path",
+            "dom_path": "input[name=txtPass]"
+          }
+        ]
+      },
+      "value": {
+        "param": "password"
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "click_login",
+      "action": "click",
+      "description": "Click Log On",
+      "target": {
+        "strategies": [
+          {
+            "kind": "text_anchor",
+            "text": "Log On"
+          }
+        ]
+      },
+      "wait_for": {
+        "kind": "url_matches",
+        "value": "/main.asp",
+        "timeout_ms": 6000
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "nav_search",
+      "action": "navigate",
+      "description": "Go to customer search",
+      "value": "http://127.0.0.1:8000/cust/search.asp",
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "type_id",
+      "action": "type",
+      "description": "Type the customer number",
+      "target": {
+        "strategies": [
+          {
+            "kind": "dom_path",
+            "dom_path": "input[name=txtCustNo]"
+          }
+        ]
+      },
+      "value": {
+        "param": "customer_id"
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "click_search",
+      "action": "click",
+      "description": "Click Search",
+      "target": {
+        "strategies": [
+          {
+            "kind": "text_anchor",
+            "text": "Search"
+          }
+        ]
+      },
+      "wait_for": {
+        "kind": "text_visible",
+        "value": "Open Record",
+        "timeout_ms": 4000
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "click_open_record",
+      "action": "click",
+      "description": "Open the customer's record",
+      "target": {
+        "strategies": [
+          {
+            "kind": "text_anchor",
+            "text": "Open Record"
+          }
+        ]
+      },
+      "wait_for": {
+        "kind": "text_visible",
+        "value": "Retention Actions",
+        "timeout_ms": 4000
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "click_close_link",
+      "action": "click",
+      "description": "Open the Close Account screen",
+      "target": {
+        "strategies": [
+          {
+            "kind": "text_anchor",
+            "text": "Close Account"
+          }
+        ]
+      },
+      "wait_for": {
+        "kind": "text_visible",
+        "value": "irreversible",
+        "timeout_ms": 5000
+      },
+      "risk": "safe",
+      "optional": false
+    },
+    {
+      "id": "check_confirm",
+      "action": "click",
+      "description": "Check the confirmation checkbox",
+      "target": {
+        "strategies": [
+          {
+            "kind": "dom_path",
+            "dom_path": "input[name=chkConfirm]"
+          }
+        ]
+      },
+      "risk": "risky",
+      "optional": false
+    },
+    {
+      "id": "click_close",
+      "action": "click",
+      "description": "Click Close Account",
+      "target": {
+        "strategies": [
+          {
+            "kind": "text_anchor",
+            "text": "Close Account"
+          }
+        ]
+      },
+      "wait_for": {
+        "kind": "text_visible",
+        "value": "Account closed.",
+        "timeout_ms": 5000
+      },
+      "risk": "risky",
+      "optional": false
+    }
+  ],
+  "checkpoint": {
+    "kind": "text_visible",
+    "value": "Account closed.",
+    "timeout_ms": 8000
+  },
+  "business_outcomes": [
+    {
+      "detect": {
+        "kind": "text_visible",
+        "value": "No customer record found",
+        "timeout_ms": 8000
+      },
+      "code": "not_found",
+      "message": "No customer exists with that number."
+    },
+    {
+      "detect": {
+        "kind": "text_visible",
+        "value": "ACCOUNT INACTIVE",
+        "timeout_ms": 8000
+      },
+      "code": "inactive",
+      "message": "Account is inactive; reactivate before servicing."
+    },
+    {
+      "detect": {
+        "kind": "text_visible",
+        "value": "Ineligible: product limit reached",
+        "timeout_ms": 8000
+      },
+      "code": "ineligible",
+      "message": "Customer already holds the maximum number of products."
+    },
+    {
+      "detect": {
+        "kind": "text_visible",
+        "value": "Not applicable: zero balance",
+        "timeout_ms": 8000
+      },
+      "code": "zero_balance",
+      "message": "Action does not apply to a zero-balance account."
+    },
+    {
+      "detect": {
+        "kind": "text_visible",
+        "value": "Access denied: region not authorized",
+        "timeout_ms": 8000
+      },
+      "code": "permission_denied",
+      "message": "The current teller is not authorized to service this region."
+    }
+  ],
+  "recoverable_conditions": [],
+  "risk_level": "risky",
+  "approval_state": "draft",
+  "tenant_overrides": {}
+}

@@ -1,0 +1,12 @@
+{"event": "start", "capability": "apply_retention_offer", "version": "1.0.0", "inputs": {"customer_id": "15792365", "offer_type": "Loyalty Discount", "note": "chaos demo", "callback_date": "09/20/2026"}, "run_id": "replay_20260827T012723_2ae8c7", "start_at_step_id": null, "ts": 1787808443.801501}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to the LegacyCore login screen", "risk": "safe", "ts": 1787808443.801888}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter the teller ID", "risk": "safe", "ts": 1787808443.861095}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787808443.871594}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter the teller password", "risk": "safe", "ts": 1787808443.9660559}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787808443.96944}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787808443.993151}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787808443.996284}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787808444.149129}
+{"event": "step_start", "step_id": "nav_search", "action": "navigate", "description": "Go to customer search", "risk": "safe", "ts": 1787808452.278686}
+{"event": "step_start", "step_id": "type_id", "action": "type", "description": "Type the customer number", "risk": "safe", "ts": 1787808452.3271968}
+{"event": "finish", "type": "hard_failure", "steps_executed": 6, "ts": 1787808452.351939}

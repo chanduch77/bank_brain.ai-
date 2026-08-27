@@ -1,0 +1,9 @@
+{
+  "result": {
+    "type": "business_outcome",
+    "code": "not_found",
+    "message": "No customer found with that number.",
+    "step_id": "click_search",
+    "evidence_path": "evidence/replay/replay_20260827T022101_330316"
+  }
+}

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: console
+spec:
+  selector: { app: console }
+  ports: [{ port: 8001, targetPort: 8001 }]
+  type: ClusterIP  # a real deployment would front this with an Ingress + TLS

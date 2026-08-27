@@ -1,0 +1,10 @@
+{
+  "result": {
+    "type": "success",
+    "outputs": {
+      "result_text": "Customer Search\n\nCustomer No.\t\t\nCust #\tName\tRegion\t\u00a0\n15647311\tHill\tSpain\tOpen Record"
+    },
+    "evidence_path": "evidence/replay/replay_20260827T023637_22eafa",
+    "steps_executed": 8
+  }
+}

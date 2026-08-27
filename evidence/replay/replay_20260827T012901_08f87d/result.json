@@ -1,0 +1,21 @@
+{
+  "result": {
+    "type": "recovered",
+    "recoveries": [
+      {
+        "step_id": "nav_search",
+        "action": "dismiss_interstitial",
+        "attempt": 1,
+        "detected_text": "System Maintenance Notice\n\n\nCORE-9 will undergo scheduled maintenance tonight from 11:00 PM to 1:00 AM. Click OK to continue to your requested screen."
+      }
+    ],
+    "then": {
+      "type": "success",
+      "outputs": {
+        "result_text": "Customer Search\n\nCustomer No.\t\t\nCust #\tName\tRegion\t\u00a0\n15647311\tHill\tSpain\tOpen Record"
+      },
+      "evidence_path": "evidence/replay/replay_20260827T012901_08f87d",
+      "steps_executed": 8
+    }
+  }
+}

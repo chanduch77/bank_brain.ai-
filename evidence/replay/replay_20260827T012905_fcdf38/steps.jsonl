@@ -1,0 +1,14 @@
+{"event": "start", "capability": "open_customer_detail", "version": "1.0.0", "inputs": {"customer_id": 15647311, "detail_url": "http://127.0.0.1:56819/cust/detail.asp?id=15647311&chaos=locked"}, "run_id": "replay_20260827T012905_fcdf38", "start_at_step_id": null, "ts": 1787808545.309643}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to login", "risk": "safe", "ts": 1787808545.310068}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787808545.344094}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787808545.356501}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787808545.3738182}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787808545.3774369}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787808545.417393}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787808545.42177}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787808545.574503}
+{"event": "step_start", "step_id": "nav_detail", "action": "navigate", "description": "Open the customer's detail record", "risk": "safe", "ts": 1787808546.613952}
+{"event": "wait_for", "step_id": "nav_detail", "met": false, "ts": 1787808549.763583}
+{"event": "recovery_attempt", "step_id": "nav_detail", "action": "retry_load", "attempt": 1, "ts": 1787808549.7792552}
+{"event": "checkpoint", "met": true, "condition": "Cust #", "ts": 1787808549.836284}
+{"event": "finish", "type": "recovered", "steps_executed": 5, "ts": 1787808549.8372521}

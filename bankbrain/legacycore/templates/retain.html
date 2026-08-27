@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Retention Actions</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Retention Actions &mdash; Cust #{{ c.CustomerId }} ({{ c.Surname }})</td></tr>
+<tr><td>
+
+{% if block %}
+  <p class="err">{{ block[1] }}</p>
+{% else %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ turl(tid, '/cust/retain.asp?id=' ~ c.CustomerId) }}">
+    <table>
+      <tr><td>Offer Type</td><td>
+        <select name="selOffer">
+          {% for o in offers %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+        </select>
+      </td></tr>
+      <tr><td>Note</td><td><textarea name="txtNote" rows="3" cols="30"></textarea></td></tr>
+      <tr><td>Callback Date</td><td><input type="text" name="txtCallback" size="12" placeholder="MM/DD/YYYY"></td></tr>
+      {% if tenant.extra_retain_field %}
+      <tr><td>{{ tenant.extra_retain_field }}</td><td><input type="text" name="txtSupervisor" size="8"></td></tr>
+      {% endif %}
+      <tr><td colspan="2" align="center">
+        <input type="image" name="btnSubmit" alt="Submit"
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="60" height="20">
+      </td></tr>
+    </table>
+  </form>
+{% endif %}
+
+</td></tr>
+</table>
+</body>
+</html>

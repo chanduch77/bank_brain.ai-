@@ -1,0 +1,41 @@
+[project]
+name = "bankbrain"
+version = "0.1.0"
+description = "Computer-use automation system for bank/credit-union back-office apps: LLM discovery -> reusable capability artifact -> deterministic replay -> human handoff."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "jinja2>=3.1",
+    "pydantic>=2.9",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+    "itsdangerous>=2.2",
+    "anthropic>=0.40",
+    "playwright>=1.47",
+    "scikit-learn>=1.5",
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[project.scripts]
+bankbrain = "bankbrain.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bankbrain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"

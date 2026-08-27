@@ -1,0 +1,9 @@
+{
+  "result": {
+    "type": "business_outcome",
+    "code": "zero_balance",
+    "message": "Action does not apply to a zero-balance account.",
+    "step_id": "click_retention_actions",
+    "evidence_path": "evidence/replay/replay_20260827T023038_d278a0"
+  }
+}

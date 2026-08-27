@@ -1,0 +1,78 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>Run {{ req.run_id }}</h1>
+<p><span class="pill risky">{{ req.state.value }}</span> controller: <b>{{ req.controller }}</b></p>
+<p class="card"><b>Why stopped:</b> {{ req.why_stopped }}</p>
+
+{% if not has_live_surface and not resume_meta %}
+<div class="flash error">
+  No live session is registered for this run in THIS Console process (a live browser session cannot
+  cross a process boundary -- see handoff/store.py's module docstring). This run was likely opened by
+  a separate `bankbrain run`/`bankbrain replay` CLI invocation, which uses the same mechanism via a
+  terminal-based operator prompt instead. You can still review its screenshot and evidence below.
+</div>
+{% elif not has_live_surface and resume_meta %}
+<div class="flash ok">
+  Queued from the chat assistant -- {{ resume_meta.customer_ids|length if resume_meta.kind == 'batch' else 1 }}
+  call{{ 's' if resume_meta.kind == 'batch' else '' }} to <b>{{ resume_meta.capability }}</b>. Approving
+  re-runs it now, fresh, with this step confirmed (there's no paused browser page to resume across a
+  request boundary -- see handoff/store.py).
+</div>
+{% endif %}
+
+{% if req.result_summary %}
+<div class="card"><h2>Result</h2><pre>{{ req.result_summary }}</pre></div>
+{% endif %}
+
+<div class="row">
+  <div class="card">
+    <h2>Screenshot</h2>
+    {% set parts = screenshot_rel.split('/') %}
+    {% if parts|length >= 2 %}
+      <img class="shot" src="/evidence-file/replay/{{ parts[-2] }}/{{ parts[-1] }}">
+    {% endif %}
+  </div>
+  <div class="card">
+    <h2>Suggested actions</h2>
+    <ul>{% for a in req.suggested_actions %}<li>{{ a }}</li>{% endfor %}</ul>
+
+    {% if req.state.value == 'paused_for_human' and resume_meta and not has_live_surface %}
+    <form method="post" action="/queue/{{ req.run_id }}/approve">
+      <button class="btn" type="submit">Approve</button>
+    </form>
+    {% elif req.state.value == 'paused_for_human' %}
+    <form method="post" action="/queue/{{ req.run_id }}/take">
+      <button class="btn" type="submit">Take control</button>
+    </form>
+    {% endif %}
+
+    {% if has_live_surface and req.state.value == 'human_in_control' %}
+    <h2 style="margin-top:16px">Manual action</h2>
+    <form method="post" action="/queue/{{ req.run_id }}/action">
+      <label>Type</label>
+      <select name="type">
+        <option value="click">click</option>
+        <option value="type">type</option>
+        <option value="press">press</option>
+        <option value="navigate">navigate</option>
+        <option value="screenshot">refresh screenshot</option>
+      </select>
+      <label>x / y (for click)</label>
+      <div class="row"><input name="x" placeholder="x"><input name="y" placeholder="y"></div>
+      <label>text / key / url</label>
+      <input name="text" placeholder="text">
+      <input name="key" placeholder="key">
+      <input name="url" placeholder="url">
+      <button class="btn outline" type="submit">Apply to live session</button>
+    </form>
+    <form method="post" action="/queue/{{ req.run_id }}/handback" style="margin-top:10px">
+      <button class="btn red" type="submit">Hand back to automation</button>
+    </form>
+    {% endif %}
+
+    <form method="post" action="/queue/{{ req.run_id }}/abort" style="margin-top:10px">
+      <button class="btn outline" type="submit">Abort run</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

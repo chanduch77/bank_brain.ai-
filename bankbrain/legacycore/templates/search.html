@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Customer Search</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Customer Search</td></tr>
+<tr><td>
+  <form method="get" action="{{ turl(tid, '/cust/search.asp') }}">
+    <table><tr>
+      <td>{{ tenant.custno_label }}</td>
+      <td><input type="text" name="txtCustNo" size="12" value="{{ queried or '' }}"></td>
+      <td><input type="image" name="btnGo" alt="{{ tenant.search_label }}"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="60" height="20"></td>
+    </tr></table>
+  </form>
+
+  {% if not_found %}
+    <p class="err">No customer record found for &quot;{{ queried }}&quot;.</p>
+  {% elif result %}
+    <table class="lcFrame">
+      <tr><td><b>Cust #</b></td><td><b>Name</b></td><td><b>Region</b></td><td>&nbsp;</td></tr>
+      <tr>
+        <td>{{ result.CustomerId }}</td>
+        <td>{{ result.Surname }}</td>
+        <td>{{ result.Geography }}</td>
+        <td><a href="{{ turl(tid, '/cust/detail.asp?id=' ~ result.CustomerId) }}">Open Record</a></td>
+      </tr>
+    </table>
+  {% endif %}
+</td></tr>
+</table>
+</body>
+</html>

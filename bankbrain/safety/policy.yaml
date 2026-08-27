@@ -1,0 +1,64 @@
+# Explicit, configurable allowlist (brief Section 3.4). The agent -- discovery
+# or replay -- must not act outside of this file. It is loaded once at
+# process start; changing it requires a restart, which is deliberate: an
+# allowlist that can be silently widened at runtime by the thing it's meant
+# to constrain is not a guardrail.
+
+allowed_domains:
+  - "127.0.0.1"
+  - "localhost"
+
+# Route prefixes the agent may navigate to, per app. Anything not matching one
+# of these is blocked before any Surface action is attempted -- see
+# safety/policy.py::AllowlistPolicy.check_navigate.
+allowed_routes:
+  legacycore:
+    - "/login.asp"
+    - "/logout.asp"
+    - "/main.asp"
+    - "/nav.asp"
+    - "/banner.asp"
+    - "/welcome.asp"
+    - "/cust/search.asp"
+    - "/cust/detail.asp"
+    - "/cust/retain.asp"
+    - "/cust/confirm.asp"
+    - "/cust/dormant.asp"
+    - "/cust/close.asp"
+    - "/reports/regional.asp"
+
+# Action types the agent is permitted to perform at all. `read`/`navigate` are
+# always safe; the risky ones below are additionally gated by
+# require_confirmation_for_risky (see safety/risk.py for how a step earns the
+# "risky" label in the first place).
+allowed_actions:
+  - navigate
+  - click
+  - type
+  - select
+  - press
+  - read
+  - wait
+  - assert
+
+# Route substrings that make a step targeting them risky/irreversible
+# regardless of what the step's target text says. Combined with the
+# text-based heuristic in safety/risk.py.
+risky_routes:
+  - "/cust/dormant.asp"
+  - "/cust/close.asp"
+
+# Text on a clickable target that marks the action as risky even outside a
+# risky route (belt-and-suspenders against a capability that reaches a risky
+# action from an unexpected screen).
+risky_target_text:
+  - "Submit"
+  - "Confirm"
+  - "Close Account"
+  - "Flag Dormant"
+  - "Delete"
+
+# Risky steps always pause for operator confirmation during unattended replay
+# UNLESS the capability is `approved` AND the caller passes --confirm-risky.
+# See replay/executor.py and REPORT.md Section 6 for the justification.
+require_confirmation_for_risky: true

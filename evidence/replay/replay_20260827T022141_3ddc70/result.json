@@ -1,0 +1,9 @@
+{
+  "result": {
+    "type": "business_outcome",
+    "code": "ineligible",
+    "message": "Customer already holds the maximum number of products.",
+    "step_id": "click_retention_actions",
+    "evidence_path": "evidence/replay/replay_20260827T022141_3ddc70"
+  }
+}

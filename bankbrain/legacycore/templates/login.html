@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ tenant.name }} - LegacyCore Teller Terminal</title>
+{% include "_style.html" %}
+</head>
+<body bgcolor="#d4d0c8">
+<table class="lcFrame" width="400" align="center">
+  <tr class="lcHead"><td align="center" bgcolor="{{ tenant.primary }}">{{ tenant.name }}<br><font size="2">CORE-9 Teller Terminal v3.2</font></td></tr>
+  <tr><td>
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+    <form method="post" action="{{ turl(tid, '/login.asp') }}">
+      <table>
+        <tr><td>Teller&nbsp;ID:</td><td><input type="text" name="txtUser" size="16"></td></tr>
+        <tr><td>Password:</td><td><input type="password" name="txtPass" size="16"></td></tr>
+        <tr><td colspan="2" align="center">
+          <input type="image" name="btnLogin" alt="Log On"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="70" height="22">
+        </td></tr>
+      </table>
+    </form>
+    <p><font size="2">Demo credentials: teller1/demo (region US) or tellerfr/demo (region FR)</font></p>
+  </td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><title>Flag Dormant</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Flag Account Dormant &mdash; Cust #{{ c.CustomerId }}</td></tr>
+<tr><td>
+{% if done %}
+  <p class="ok">Account flagged dormant.</p>
+{% else %}
+  <p class="warn">This action marks the account dormant and cannot be undone from this screen.</p>
+  <form method="post" action="{{ turl(tid, '/cust/dormant.asp?id=' ~ c.CustomerId) }}"
+        onsubmit="return confirm('Are you sure you want to flag account {{ c.CustomerId }} as dormant?');">
+    <input type="image" name="btnConfirm" alt="Flag Dormant"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="90" height="20">
+  </form>
+{% endif %}
+  <p><a href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId) }}">Return to Customer Record</a></p>
+</td></tr>
+</table>
+</body>
+</html>

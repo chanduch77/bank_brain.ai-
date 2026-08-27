@@ -1,0 +1,17 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>Capability Catalog</h1>
+<div class="card">
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Risk</th><th>Approval</th></tr>
+    {% for c in caps %}
+    <tr>
+      <td><a href="/catalog/{{ c.name }}">{{ c.name }}</a></td>
+      <td class="muted">{{ c.description }}</td>
+      <td><span class="pill {{ c.risk_level.value }}">{{ c.risk_level.value }}</span></td>
+      <td><span class="pill {{ c.approval_state.value }}">{{ c.approval_state.value }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Illustrative only -- see k8s/README.md. Not applied to a cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legacycore
+  labels: { app: legacycore }
+spec:
+  replicas: 1  # LegacyCore holds in-memory per-customer overlay state (data.py);
+               # replicas>1 would need that moved to a real store first -- a
+               # fine stand-in limitation for a demo target, not something to
+               # fix for a mock app.
+  selector:
+    matchLabels: { app: legacycore }
+  template:
+    metadata:
+      labels: { app: legacycore }
+    spec:
+      containers:
+        - name: legacycore
+          image: bankbrain:latest
+          command: ["uvicorn", "bankbrain.legacycore.app:app", "--host", "0.0.0.0", "--port", "8000"]
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: LEGACYCORE_CHAOS, value: "0" }
+          resources:
+            requests: { cpu: "100m", memory: "128Mi" }
+            limits: { cpu: "500m", memory: "256Mi" }

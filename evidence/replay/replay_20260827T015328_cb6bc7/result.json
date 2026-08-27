@@ -1,0 +1,12 @@
+{
+  "result": {
+    "type": "hard_failure",
+    "reason": "locator_unresolved",
+    "step_id": "type_id",
+    "expected": "target resolvable via one of ['dom_path', 'text_anchor']",
+    "observed": "no strategy in the locator chain resolved against the live screen",
+    "screenshot_path": "evidence/replay/replay_20260827T015328_cb6bc7/type_id_unresolved.png",
+    "dom_snapshot_path": "evidence/replay/replay_20260827T015328_cb6bc7/type_id_unresolved.dom.html",
+    "evidence_path": "evidence/replay/replay_20260827T015328_cb6bc7"
+  }
+}

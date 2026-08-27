@@ -1,0 +1,28 @@
+# Two services, one image (see Dockerfile). No Redis, no worker container,
+# no queue -- run state and the intervention queue are JSON files on a
+# shared volume (bankbrain/handoff/store.py), which is enough at this scale
+# and is a deliberate choice against the brief's Section 9 caution not to
+# build scaling infrastructure prematurely. /k8s/ documents the seam for
+# where that would go if this needed to run across many workers.
+services:
+  legacycore:
+    build: .
+    command: uvicorn bankbrain.legacycore.app:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes:
+      - ./data:/app/data
+    environment:
+      - LEGACYCORE_CHAOS=0
+
+  console:
+    build: .
+    command: uvicorn bankbrain.console.app:app --host 0.0.0.0 --port 8001
+    ports: ["8001:8001"]
+    volumes:
+      - ./data:/app/data
+      - ./capabilities:/app/capabilities
+      - ./evidence:/app/evidence
+    environment:
+      - LEGACYCORE_URL=http://legacycore:8000
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    depends_on: [legacycore]

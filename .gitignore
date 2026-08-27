@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/state/
+data/at_risk.jsonl
+data/Assignment.pdf
+.env
+*.session.json
+node_modules/
+.DS_Store

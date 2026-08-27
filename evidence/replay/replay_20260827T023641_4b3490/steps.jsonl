@@ -1,0 +1,17 @@
+{"event": "start", "capability": "lookup_customer_profile", "version": "1.0.0", "inputs": {"customer_id": "1"}, "run_id": "replay_20260827T023641_4b3490", "start_at_step_id": null, "ts": 1787812601.362494}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to the login screen", "risk": "safe", "ts": 1787812601.363117}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787812601.408463}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787812601.4189398}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787812601.480255}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787812601.483649}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787812601.489889}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787812601.493022}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787812601.645946}
+{"event": "step_start", "step_id": "nav_search", "action": "navigate", "description": "Go to customer search", "risk": "safe", "ts": 1787812604.724959}
+{"event": "step_start", "step_id": "type_id", "action": "type", "description": "Type the customer number", "risk": "safe", "ts": 1787812604.764558}
+{"event": "locator_resolved", "step_id": "type_id", "strategy": "dom_path", "ts": 1787812604.775313}
+{"event": "step_start", "step_id": "click_search", "action": "click", "description": "Click Search", "risk": "safe", "ts": 1787812604.7805781}
+{"event": "locator_resolved", "step_id": "click_search", "strategy": "text_anchor", "ts": 1787812604.783514}
+{"event": "wait_for", "step_id": "click_search", "met": false, "ts": 1787812607.959581}
+{"event": "business_outcome", "step_id": "click_search", "code": "not_found", "ts": 1787812608.0080261}
+{"event": "finish", "type": "business_outcome", "steps_executed": 7, "ts": 1787812608.0081868}

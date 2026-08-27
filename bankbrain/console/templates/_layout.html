@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% block title %}BankBrain{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --navy: #012169; --navy-2: #0a2f7a; --red: #dc1431;
+      --bg: #f7f8fa; --sidebar: #0b1220; --sidebar-hover: #17203a; --sidebar-text: #c7cedd;
+      --card: #ffffff; --border: #e5e8ec; --text: #14171f; --muted: #6b7280;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: -apple-system, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+           background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    .shell { display: flex; height: 100vh; overflow: hidden; }
+
+    .sidebar { width: 236px; flex-shrink: 0; background: var(--sidebar); color: var(--sidebar-text);
+               display: flex; flex-direction: column; padding: 16px 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; padding: 6px 10px 18px; font-weight: 700;
+             font-size: 15.5px; color: #fff; letter-spacing: 0.1px; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--red); flex-shrink: 0; }
+    .navgroup { display: flex; flex-direction: column; gap: 2px; margin-bottom: 18px; }
+    .navgroup .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7488;
+                        padding: 10px 10px 6px; }
+    .navlink { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+               color: var(--sidebar-text); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .navlink:hover { background: var(--sidebar-hover); color: #fff; }
+    .navlink.active { background: #1b2747; color: #fff; }
+    .navlink .ic { width: 16px; text-align: center; opacity: 0.85; }
+    .sidebar .spacer { flex: 1; }
+    .sidebar .foot { font-size: 11.5px; color: #5b637a; padding: 10px; line-height: 1.5; }
+
+    .main { flex: 1; overflow-y: auto; }
+    .topbar { display: none; }
+    .content { max-width: 1100px; margin: 0 auto; padding: 28px 28px 60px; }
+    .content.wide { max-width: none; padding: 0; height: 100vh; overflow: hidden; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 20px 24px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(16,24,40,0.04); }
+    h1 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    h2 { font-size: 15px; margin: 0 0 12px; color: var(--navy); font-weight: 650; }
+    .muted { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+    a.btn, button.btn { display: inline-flex; align-items: center; gap: 6px; background: var(--navy); color: #fff;
+        border: none; padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+        text-decoration: none; cursor: pointer; }
+    a.btn.red, button.btn.red { background: var(--red); }
+    a.btn.outline, button.btn.outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 650; }
+    .pill.safe { background: #e3f6e9; color: #1a7a3f; }
+    .pill.risky { background: #fdecea; color: var(--red); }
+    .pill.draft { background: #eef0f3; color: var(--muted); }
+    .pill.approved { background: #e3f0fc; color: #0b5cab; }
+    .pill.success { background: #e3f6e9; color: #1a7a3f; }
+    .pill.business_outcome { background: #fff6e0; color: #8a6300; }
+    .pill.hard_failure { background: #fdecea; color: var(--red); }
+    .pill.recovered { background: #e6f0ff; color: #1c4ed8; }
+    .pill.needs_confirmation { background: #fff3d6; color: #8a5a00; }
+    .pill.missing_input { background: #fff3d6; color: #8a5a00; }
+    .pill.safety_blocked { background: #fdecea; color: var(--red); }
+    .pill.plan_error { background: #fdecea; color: var(--red); }
+    .pill.error { background: #fdecea; color: var(--red); }
+    .pill.not_found { background: #eef0f3; color: var(--muted); }
+    .pill.query_result { background: #e3f0fc; color: #0b5cab; }
+    .pill.batch_result { background: #e3f6e9; color: #1a7a3f; }
+    .pill.discovery_started { background: #e6f0ff; color: #1c4ed8; }
+    .pill.run_status, .pill.discovery_status { background: #eef0f3; color: var(--navy); }
+    pre { background: #0d1117; color: #d5dde5; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: 12.5px; }
+    input, select, textarea { font-family: inherit; font-size: 14px; padding: 8px 11px; border: 1px solid var(--border);
+        border-radius: 8px; width: 100%; margin-bottom: 10px; background: #fff; }
+    label { font-size: 12.5px; font-weight: 650; color: var(--muted); display: block; margin-bottom: 4px; }
+    .row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .row > * { flex: 1; min-width: 260px; }
+    .flash { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 13.5px; }
+    .flash.error { background: #fdecea; color: var(--red); }
+    .flash.ok { background: #e3f6e9; color: #1a7a3f; }
+    img.shot { max-width: 100%; border: 1px solid var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="sidebar">
+      <div class="brand"><span class="dot"></span> BankBrain</div>
+      <div class="navgroup">
+        <a href="/chat" class="navlink {{ 'active' if active=='chat' }}"><span class="ic">&#128172;</span> Chat</a>
+      </div>
+      <div class="navgroup">
+        <div class="label">Platform</div>
+        <a href="/" class="navlink {{ 'active' if active=='dashboard' }}"><span class="ic">&#9673;</span> Dashboard</a>
+        <a href="/catalog" class="navlink {{ 'active' if active=='catalog' }}"><span class="ic">&#128203;</span> Catalog</a>
+        <a href="/queue" class="navlink {{ 'active' if active=='queue' }}"><span class="ic">&#128100;</span> Operator Queue</a>
+        <a href="/evidence" class="navlink {{ 'active' if active=='evidence' }}"><span class="ic">&#128269;</span> Evidence</a>
+      </div>
+      <div class="spacer"></div>
+      <div class="foot">LegacyCore target · bank-a<br>Sonnet-driven discovery + replay</div>
+    </div>
+    <div class="main">
+      <div class="content {{ 'wide' if wide }}">
+        {% block content %}{% endblock %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

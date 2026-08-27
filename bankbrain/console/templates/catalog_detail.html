@@ -1,0 +1,59 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>{{ cap.name }} <span class="muted">v{{ cap.version }}</span></h1>
+<p>{{ cap.description }}</p>
+<p>
+  <span class="pill {{ cap.risk_level.value }}">{{ cap.risk_level.value }}</span>
+  <span class="pill {{ cap.approval_state.value }}">{{ cap.approval_state.value }}</span>
+  <span class="muted">versions: {{ versions|join(', ') }}</span>
+</p>
+
+<div class="row">
+  <div class="card">
+    <h2>Invoke</h2>
+    <form method="post" action="/catalog/{{ cap.name }}/invoke">
+      <label>Tenant</label>
+      <select name="tenant"><option value="bank-a">bank-a</option><option value="bank-b">bank-b</option></select>
+      {% for name, spec in cap.inputs.items() %}
+        <label>{{ name }}{% if spec.required %} *{% endif %} <span class="muted">({{ spec.description }})</span></label>
+        <input name="input_{{ name }}" placeholder="{{ spec.example or '' }}" {% if spec.pii %}type="password"{% endif %}>
+      {% endfor %}
+      <button class="btn red" type="submit">Run (deterministic replay, no LLM)</button>
+    </form>
+    {% if result %}
+      <h2 style="margin-top:18px">Result</h2>
+      <pre>{{ result | tojson(indent=2) }}</pre>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Lint</h2>
+    {% if issues %}
+      <ul>{% for i in issues %}<li><b>[{{ i.severity }}]</b> {{ i.message }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="pill approved">clean</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h2>Steps</h2>
+  <table>
+    <tr><th>#</th><th>Action</th><th>Description</th><th>Risk</th><th>Locator strategies</th></tr>
+    {% for s in cap.steps %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ s.action.value }}</td>
+      <td>{{ s.description }}</td>
+      <td><span class="pill {{ s.risk.value }}">{{ s.risk.value }}</span></td>
+      <td class="muted">{% if s.target %}{{ s.target.strategies | map(attribute='kind') | map(attribute='value') | join(' -> ') }}{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="card">
+  <h2>Raw artifact</h2>
+  <pre>{{ cap_json }}</pre>
+</div>
+{% endblock %}

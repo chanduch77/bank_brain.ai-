@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>{% include "_style.html" %}</head>
+<body bgcolor="{{ tenant.primary }}">
+<table width="100%"><tr>
+  <td><font color="#ffffff" size="4"><b>{{ tenant.name }}</b> &nbsp; CORE-9</font></td>
+  <td align="right"><font color="#ffffff" size="2">
+    {% if session %}Logged in as: {{ session.username }} (region {{ session.role }}) &nbsp;{% endif %}
+    <a href="{{ turl(tid, '/logout.asp') }}" target="_top"><font color="#ffffff">[Log Off]</font></a>
+  </font></td>
+</tr></table>
+</body>
+</html>

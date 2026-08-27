@@ -1,0 +1,9 @@
+{
+  "result": {
+    "type": "business_outcome",
+    "code": "inactive",
+    "message": "Account is inactive; reactivate before servicing.",
+    "step_id": "click_open_record",
+    "evidence_path": "evidence/replay/replay_20260827T023107_15622c"
+  }
+}

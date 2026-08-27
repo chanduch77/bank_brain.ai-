@@ -1,0 +1,18 @@
+{"event": "start", "capability": "close_customer_account", "version": "1.0.0", "inputs": {"customer_id": 15647311, "close_url": "http://127.0.0.1:58497/cust/close.asp?id=15647311"}, "run_id": "replay_20260827T032604_dc36d4", "start_at_step_id": null, "ts": 1787815564.081414}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to login", "risk": "safe", "ts": 1787815564.0817258}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787815564.097527}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787815564.1224608}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787815564.136678}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787815564.1879191}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787815564.191943}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787815564.194999}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787815564.348084}
+{"event": "step_start", "step_id": "nav_close", "action": "navigate", "description": "Open the Close Account screen", "risk": "safe", "ts": 1787815564.34835}
+{"event": "wait_for", "step_id": "nav_close", "met": true, "ts": 1787815564.370871}
+{"event": "step_start", "step_id": "check_confirm", "action": "click", "description": "Check the confirmation box", "risk": "risky", "ts": 1787815564.3710358}
+{"event": "locator_resolved", "step_id": "check_confirm", "strategy": "dom_path", "ts": 1787815564.386741}
+{"event": "step_start", "step_id": "click_close", "action": "click", "description": "Click Close Account (irreversible)", "risk": "risky", "ts": 1787815564.388417}
+{"event": "locator_resolved", "step_id": "click_close", "strategy": "text_anchor", "ts": 1787815564.3918002}
+{"event": "wait_for", "step_id": "click_close", "met": true, "ts": 1787815564.567243}
+{"event": "checkpoint", "met": true, "condition": "Account closed.", "ts": 1787815564.568922}
+{"event": "finish", "type": "success", "steps_executed": 7, "ts": 1787815564.569101}

@@ -1,0 +1,19 @@
+{"event": "start", "capability": "lookup_customer_profile", "version": "1.0.0", "inputs": {"customer_id": 15647311}, "run_id": "replay_20260827T032550_18aab3", "start_at_step_id": null, "ts": 1787815550.709648}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to the login screen", "risk": "safe", "ts": 1787815550.709897}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787815550.741537}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787815550.7517362}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787815550.7670631}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787815550.810164}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787815550.819267}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787815550.822412}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787815550.97421}
+{"event": "step_start", "step_id": "nav_search", "action": "navigate", "description": "Go to customer search", "risk": "safe", "ts": 1787815554.050687}
+{"event": "recovery_attempt", "step_id": "nav_search", "action": "dismiss_interstitial", "attempt": 1, "ts": 1787815554.089497}
+{"event": "step_start", "step_id": "type_id", "action": "type", "description": "Type the customer number", "risk": "safe", "ts": 1787815554.141212}
+{"event": "locator_resolved", "step_id": "type_id", "strategy": "dom_path", "ts": 1787815554.1512692}
+{"event": "step_start", "step_id": "click_search", "action": "click", "description": "Click Search", "risk": "safe", "ts": 1787815554.1572511}
+{"event": "locator_resolved", "step_id": "click_search", "strategy": "text_anchor", "ts": 1787815554.1595929}
+{"event": "wait_for", "step_id": "click_search", "met": true, "ts": 1787815554.3289878}
+{"event": "step_start", "step_id": "read_result", "action": "read", "description": "Read the search result", "risk": "safe", "ts": 1787815554.332414}
+{"event": "checkpoint", "met": true, "condition": "Open Record", "ts": 1787815554.3367949}
+{"event": "finish", "type": "recovered", "steps_executed": 8, "ts": 1787815554.3370922}

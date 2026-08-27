@@ -1,0 +1,12 @@
+{"event": "start", "capability": "close_customer_account", "version": "1.0.0", "inputs": {"customer_id": 15647311, "close_url": "http://127.0.0.1:57309/cust/close.asp?id=15647311"}, "run_id": "replay_20260827T015331_3e8dd8", "start_at_step_id": null, "ts": 1787810011.845474}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to login", "risk": "safe", "ts": 1787810011.845675}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787810011.859361}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787810011.891006}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787810011.9046621}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787810011.948784}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787810011.95238}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787810011.956088}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787810012.109376}
+{"event": "step_start", "step_id": "nav_close", "action": "navigate", "description": "Open the Close Account screen", "risk": "safe", "ts": 1787810012.110374}
+{"event": "wait_for", "step_id": "nav_close", "met": true, "ts": 1787810012.150048}
+{"event": "needs_confirmation", "step_id": "check_confirm", "ts": 1787810012.150292}

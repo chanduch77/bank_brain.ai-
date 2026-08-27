@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ tenant.name }} - CORE-9</title></head>
+<frameset rows="60,*" border="1">
+  <frame src="{{ turl(tid, '/banner.asp') }}" name="bannerFrame" scrolling="no" noresize>
+  <frameset cols="160,*" border="1">
+    <frame src="{{ turl(tid, '/nav.asp') }}" name="navFrame" scrolling="auto">
+    <frame src="{{ turl(tid, '/welcome.asp') }}" name="mainFrame">
+  </frameset>
+  <noframes><body>This application requires frames.</body></noframes>
+</frameset>
+</html>

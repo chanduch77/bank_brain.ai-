@@ -1,0 +1,19 @@
+{"event": "start", "capability": "close_customer_account", "version": "1.0.0", "inputs": {"customer_id": "15792365"}, "run_id": "replay_20260827T015742_98f922", "start_at_step_id": null, "ts": 1787810262.4624798}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to the LegacyCore login screen", "risk": "safe", "ts": 1787810262.464494}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter the teller ID", "risk": "safe", "ts": 1787810262.662925}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787810262.6824472}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter the teller password", "risk": "safe", "ts": 1787810262.801485}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787810262.805228}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787810262.8244228}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787810262.839106}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787810262.9960709}
+{"event": "step_start", "step_id": "nav_search", "action": "navigate", "description": "Go to customer search", "risk": "safe", "ts": 1787810268.0872462}
+{"event": "step_start", "step_id": "type_id", "action": "type", "description": "Type the customer number", "risk": "safe", "ts": 1787810268.130996}
+{"event": "locator_resolved", "step_id": "type_id", "strategy": "dom_path", "ts": 1787810268.14587}
+{"event": "step_start", "step_id": "click_search", "action": "click", "description": "Click Search", "risk": "safe", "ts": 1787810268.1531572}
+{"event": "locator_resolved", "step_id": "click_search", "strategy": "text_anchor", "ts": 1787810268.156162}
+{"event": "wait_for", "step_id": "click_search", "met": true, "ts": 1787810268.327564}
+{"event": "step_start", "step_id": "click_open_record", "action": "click", "description": "Open the customer's record", "risk": "safe", "ts": 1787810268.337628}
+{"event": "locator_resolved", "step_id": "click_open_record", "strategy": "text_anchor", "ts": 1787810268.353502}
+{"event": "wait_for", "step_id": "click_open_record", "met": true, "ts": 1787810268.396462}
+{"event": "needs_confirmation", "step_id": "click_close_link", "ts": 1787810268.399852}

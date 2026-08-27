@@ -1,0 +1,12 @@
+{
+  "result": {
+    "type": "hard_failure",
+    "reason": "app_error",
+    "step_id": "nav_search",
+    "expected": "recoverable condition 'SESSION EXPIRED' to clear within 1 attempt(s)",
+    "observed": "Session Expired\n\n\nSESSION EXPIRED \u2014 Please Log In Again\n\nYour teller session timed out after 5 minutes of inactivity.\n\nReturn to Login",
+    "screenshot_path": "evidence/replay/replay_20260827T012714_e759f8/nav_search_recovery_failed.png",
+    "dom_snapshot_path": "evidence/replay/replay_20260827T012714_e759f8/nav_search_recovery_failed.dom.html",
+    "evidence_path": "evidence/replay/replay_20260827T012714_e759f8"
+  }
+}

@@ -1,0 +1,48 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="muted">LegacyCore integration status at a glance.</p>
+
+<div class="row">
+  <div class="card">
+    <h2>Capabilities ({{ caps|length }})</h2>
+    <table>
+      <tr><th>Name</th><th>Version</th><th>Risk</th><th>Approval</th></tr>
+      {% for c in caps %}
+      <tr>
+        <td><a href="/catalog/{{ c.name }}">{{ c.name }}</a></td>
+        <td>{{ c.version }}</td>
+        <td><span class="pill {{ c.risk_level.value }}">{{ c.risk_level.value }}</span></td>
+        <td><span class="pill {{ c.approval_state.value }}">{{ c.approval_state.value }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2>Operator Queue</h2>
+    <p>{{ open_count }} open intervention(s).</p>
+    <a class="btn red" href="/queue">Open Queue</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card">
+    <h2>Recent replay runs</h2>
+    <table>
+      <tr><th>Run</th><th>Outcome</th></tr>
+      {% for r in recent_replay %}
+      <tr><td><a href="/evidence/replay/{{ r.run_id }}">{{ r.run_id }}</a></td><td><span class="pill {{ r.outcome }}">{{ r.outcome or '?' }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="card">
+    <h2>Recent discovery runs</h2>
+    <table>
+      <tr><th>Run</th><th>Status</th></tr>
+      {% for r in recent_discovery %}
+      <tr><td><a href="/evidence/discovery/{{ r.run_id }}">{{ r.run_id }}</a></td><td>{{ r.outcome or '?' }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

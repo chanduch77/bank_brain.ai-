@@ -1,0 +1,30 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>{{ kind }} / {{ run_id }}</h1>
+<p class="muted">{{ dir }}</p>
+
+<div class="card">
+  <h2>Steps log</h2>
+  <pre>{% for s in steps %}{{ s | tojson }}
+{% endfor %}</pre>
+</div>
+
+{% if human_actions %}
+<div class="card">
+  <h2>Human actions recorded during handoff</h2>
+  <pre>{% for a in human_actions %}{{ a | tojson }}
+{% endfor %}</pre>
+</div>
+{% endif %}
+
+{% if screenshots %}
+<div class="card">
+  <h2>Screenshots</h2>
+  <div class="row">
+    {% for s in screenshots %}
+    <div><img class="shot" src="/evidence-file/{{ kind }}/{{ run_id }}/{{ s }}"><div class="muted">{{ s }}</div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

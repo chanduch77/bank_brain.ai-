@@ -1,0 +1,19 @@
+{
+  "result": {
+    "type": "recovered",
+    "recoveries": [
+      {
+        "step_id": "nav_detail",
+        "action": "retry_load",
+        "attempt": 1,
+        "detected_text": "Record Locked\n\n\nRecord locked by another teller. Please retry in a moment.\n\nReturn to Search"
+      }
+    ],
+    "then": {
+      "type": "success",
+      "outputs": {},
+      "evidence_path": "evidence/replay/replay_20260827T032326_589ecb",
+      "steps_executed": 5
+    }
+  }
+}

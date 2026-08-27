@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Confirmation</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Retention Action Confirmed</td></tr>
+<tr><td>
+  <p class="ok">Confirmation ID: <b>{{ cid }}</b></p>
+  <p><a href="{{ turl(tid, '/cust/detail.asp?id=' ~ id ~ '&tab=notes') }}">Return to Customer Record</a></p>
+</td></tr>
+</table>
+</body>
+</html>

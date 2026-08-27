@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Regional Report</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Regional Summary &mdash; {{ summary.region }}</td></tr>
+<tr><td>
+  <table class="lcFrame">
+    <tr><td>Customer Count</td><td>{{ summary.count }}</td></tr>
+    <tr><td>Avg Balance</td><td>${{ summary.avg_balance }}</td></tr>
+    <tr><td>Avg Credit Score</td><td>{{ summary.avg_credit_score }}</td></tr>
+    <tr><td>Churn Rate</td><td>{{ summary.churn_rate }}%</td></tr>
+  </table>
+</td></tr>
+</table>
+</body>
+</html>

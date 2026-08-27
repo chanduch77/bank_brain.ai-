@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><title>Close Account</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Close Account &mdash; Cust #{{ c.CustomerId }}</td></tr>
+<tr><td>
+{% if done %}
+  <p class="ok">Account closed.</p>
+{% else %}
+  {% if error %}<p class="err">{{ error }}</p>{% endif %}
+  <p class="err">WARNING: closing this account is irreversible.</p>
+  <form method="post" action="{{ turl(tid, '/cust/close.asp?id=' ~ c.CustomerId) }}"
+        onsubmit="return confirm('This will permanently close account {{ c.CustomerId }}. Continue?');">
+    <input type="checkbox" name="chkConfirm" value="1"> I understand this action is permanent.<br><br>
+    <input type="image" name="btnClose" alt="Close Account"
+      src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" width="100" height="20">
+  </form>
+{% endif %}
+  <p><a href="{{ turl(tid, '/cust/detail.asp?id=' ~ c.CustomerId) }}">Return to Customer Record</a></p>
+</td></tr>
+</table>
+</body>
+</html>

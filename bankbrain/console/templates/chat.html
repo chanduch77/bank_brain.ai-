@@ -1,0 +1,210 @@
+{% extends "_layout.html" %}
+{% block content %}
+<style>
+  .chat-shell { display: flex; flex-direction: column; height: 100vh; }
+  .chat-scroll { flex: 1; overflow-y: auto; padding: 32px 0 12px; }
+  .chat-col { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .msg { display: flex; gap: 14px; margin-bottom: 26px; align-items: flex-start; }
+  .msg .avatar { width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0; display: flex;
+                 align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
+  .msg.user .avatar { background: #4b5568; }
+  .msg.assistant .avatar { background: linear-gradient(135deg, #012169, #dc1431); }
+  .msg .body { flex: 1; padding-top: 3px; font-size: 15px; line-height: 1.6; white-space: pre-wrap; }
+  .msg .who { font-size: 12.5px; font-weight: 700; color: #6b7280; margin-bottom: 3px; }
+  .tool-card { background: #f4f6f9; border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px;
+               margin: 8px 0; font-size: 12.5px; }
+  .tool-card .tname { font-weight: 700; color: var(--navy); }
+  .tool-card .tstatus { float: right; }
+  .tool-card pre { margin: 8px 0 0; font-size: 11.5px; max-height: 180px; }
+  .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
+  .typing span { width: 6px; height: 6px; border-radius: 50%; background: #9aa3b2; animation: blink 1.2s infinite; }
+  .typing span:nth-child(2) { animation-delay: 0.2s; } .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+  .composer-wrap { border-top: 1px solid var(--border); background: #fff; padding: 16px 24px 20px; }
+  .composer { max-width: 760px; margin: 0 auto; display: flex; align-items: flex-end; gap: 10px;
+              border: 1px solid var(--border); border-radius: 16px; padding: 10px 10px 10px 16px;
+              box-shadow: 0 2px 10px rgba(16,24,40,0.06); background: #fff; }
+  .composer textarea { border: none; resize: none; outline: none; flex: 1; max-height: 160px;
+                        font-size: 15px; padding: 4px 0; margin: 0; }
+  .composer button { border: none; background: var(--navy); color: #fff; width: 34px; height: 34px;
+                      border-radius: 10px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
+  .composer button:disabled { background: #c7cedd; cursor: default; }
+  .hint { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .ghost-hint { max-width: 760px; margin: 6px auto 0; font-size: 12px; color: #9aa3b2; height: 16px; padding-left: 16px; }
+  .ghost-hint b { color: #6b7280; font-weight: 600; }
+  .ghost-hint kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; font-size: 10.5px; margin-left: 4px; }
+  .empty { max-width: 640px; margin: 12vh auto 0; text-align: center; }
+  .empty h1 { font-size: 24px; margin-bottom: 8px; }
+  .suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; text-align: left; }
+  .suggestion { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 13px;
+                cursor: pointer; background: #fff; }
+  .suggestion:hover { border-color: var(--navy); }
+  .suggestion b { display: block; font-size: 13px; margin-bottom: 2px; }
+  .suggestion span { color: var(--muted); font-size: 12px; }
+</style>
+
+<div class="chat-shell">
+  <div class="chat-scroll" id="scroll">
+    <div class="chat-col" id="thread">
+      <div class="empty" id="empty-state">
+        <h1>What do you need from LegacyCore?</h1>
+        <p class="muted">I can look things up and take action by calling BankBrain's recorded capabilities&nbsp;&mdash;&nbsp;each one runs as a real, deterministic browser session, no guessing.</p>
+        <div class="suggestions">
+          {% for c in caps[:4] %}
+          <div class="suggestion" onclick="fillPrompt(this)" data-prompt="Use {{ c.name }} for customer 15792365">
+            <b>{{ c.name }}</b>
+            <span>{{ c.description[:80] }}{% if c.description|length > 80 %}&hellip;{% endif %}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="composer-wrap">
+    <div class="composer">
+      <textarea id="input" rows="1" placeholder="Message BankBrain&hellip;" onkeydown="onKey(event)" oninput="onInput(this)"></textarea>
+      <button id="send" onclick="send()">&#8593;</button>
+    </div>
+    <div class="ghost-hint" id="ghostHint"></div>
+    <div class="hint">BankBrain only acts through reviewed capabilities &mdash; risky actions pause for a human in the Operator Queue.</div>
+  </div>
+</div>
+
+<script>
+let sessionId = localStorage.getItem('bb_session_id') || null;
+const thread = document.getElementById('thread');
+const scrollEl = document.getElementById('scroll');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+
+function fillPrompt(el) { input.value = el.dataset.prompt; input.focus(); autoGrow(input); }
+function autoGrow(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 160) + 'px'; }
+function scrollDown() { scrollEl.scrollTop = scrollEl.scrollHeight; }
+
+// Ghost-text next-word prediction (FR-2): a trigram model (console/predict.py)
+// looked up on every keystroke, debounced, rendered as a hint chip under the
+// composer (not an inline overlay -- pixel-perfect font mirroring inside a
+// textarea is fragile across browsers/zoom levels; a hint chip is a small
+// design trade-off for correctness). Tab accepts it only when the cursor is
+// at the end of the text, so it never clobbers an in-progress edit earlier
+// in the message.
+const ghostHint = document.getElementById('ghostHint');
+let currentSuggestion = null;
+let predictTimer = null;
+
+function onInput(el) {
+  autoGrow(el);
+  clearTimeout(predictTimer);
+  const text = el.value;
+  if (!text.trim()) { currentSuggestion = null; ghostHint.textContent = ''; return; }
+  predictTimer = setTimeout(() => fetchSuggestion(text), 120);
+}
+
+async function fetchSuggestion(text) {
+  try {
+    const params = new URLSearchParams({ prefix: text, session_id: sessionId || '' });
+    const resp = await fetch('/chat/api/predict?' + params.toString());
+    const data = await resp.json();
+    currentSuggestion = data.suggestion || null;
+    ghostHint.innerHTML = currentSuggestion ? `next: <b>${currentSuggestion}</b><kbd>Tab</kbd>` : '';
+  } catch (e) { currentSuggestion = null; ghostHint.textContent = ''; }
+}
+
+function onKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); return; }
+  if (e.key === 'Tab' && currentSuggestion && input.selectionStart === input.value.length) {
+    e.preventDefault();
+    const sep = /\s$/.test(input.value) || input.value === '' ? '' : ' ';
+    input.value += sep + currentSuggestion;
+    currentSuggestion = null;
+    ghostHint.textContent = '';
+    autoGrow(input);
+    fetchSuggestion(input.value);
+  }
+}
+
+function addMessage(role, text) {
+  document.getElementById('empty-state')?.remove();
+  const msg = document.createElement('div');
+  msg.className = 'msg ' + role;
+  msg.innerHTML = `<div class="avatar">${role === 'user' ? 'You' : 'BB'}</div>
+                    <div class="body"><div class="who">${role === 'user' ? 'You' : 'BankBrain'}</div><div class="text"></div></div>`;
+  thread.appendChild(msg);
+  scrollDown();
+  const textEl = msg.querySelector('.text');
+  textEl.textContent = text || '';
+  return textEl;
+}
+
+function addToolCard(name, inputs) {
+  document.getElementById('empty-state')?.remove();
+  const wrap = document.createElement('div');
+  wrap.className = 'msg assistant';
+  wrap.innerHTML = `<div class="avatar">BB</div><div class="body">
+      <div class="tool-card" id="tool-${name}-${Date.now()}">
+        <span class="tname">${name}</span><span class="tstatus muted">running&hellip;</span>
+        <div class="muted" style="margin-top:4px">${Object.entries(inputs).map(([k,v])=>`${k}=${v}`).join(', ')}</div>
+      </div></div>`;
+  thread.appendChild(wrap);
+  scrollDown();
+  return wrap.querySelector('.tool-card');
+}
+
+async function send() {
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = ''; autoGrow(input);
+  sendBtn.disabled = true;
+  addMessage('user', text);
+
+  let assistantText = null;
+  let typingEl = null;
+
+  const resp = await fetch('/chat/api/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_id: sessionId, message: text }),
+  });
+  const reader = resp.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = '';
+
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true });
+    const parts = buf.split('\n\n');
+    buf = parts.pop();
+    for (const part of parts) {
+      if (!part.startsWith('data: ')) continue;
+      const evt = JSON.parse(part.slice(6));
+      if (evt.event === 'session') { sessionId = evt.session_id; localStorage.setItem('bb_session_id', sessionId); }
+      else if (evt.event === 'tool_start') { addToolCard(evt.name, evt.inputs); }
+      else if (evt.event === 'tool_result') {
+        const cards = document.querySelectorAll('.tool-card');
+        const card = cards[cards.length - 1];
+        if (card) {
+          const type = evt.outcome.type || 'unknown';
+          card.querySelector('.tstatus').outerHTML = `<span class="pill ${type}" style="float:right">${type}</span>`;
+          const pre = document.createElement('pre');
+          pre.textContent = JSON.stringify(evt.outcome, null, 2);
+          card.appendChild(pre);
+        }
+      }
+      else if (evt.event === 'delta') {
+        if (!assistantText) { assistantText = addMessage('assistant', ''); typingEl = null; }
+        assistantText.textContent += evt.text;
+        scrollDown();
+      }
+      else if (evt.event === 'error') {
+        addMessage('assistant', 'Error: ' + evt.message);
+      }
+      else if (evt.event === 'done') { /* stream complete */ }
+    }
+  }
+  sendBtn.disabled = false;
+}
+</script>
+{% endblock %}

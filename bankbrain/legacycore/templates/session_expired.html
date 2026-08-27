@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Session Expired</title>{% include "_style.html" %}</head>
+<body bgcolor="#ffffff">
+<table class="lcFrame">
+<tr class="lcHead" bgcolor="{{ tenant.primary }}"><td>Session Expired</td></tr>
+<tr><td>
+  <p class="err">SESSION EXPIRED &mdash; Please Log In Again</p>
+  <p>Your teller session timed out after 5 minutes of inactivity.</p>
+  <p><a href="{{ turl(tid, '/login.asp') }}">Return to Login</a></p>
+</td></tr>
+</table>
+</body>
+</html>

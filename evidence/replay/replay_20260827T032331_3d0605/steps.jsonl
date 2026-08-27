@@ -1,0 +1,9 @@
+{"event": "start", "capability": "lookup_customer_profile", "version": "1.0.0", "inputs": {"customer_id": 15647311}, "run_id": "replay_20260827T032331_3d0605", "start_at_step_id": null, "ts": 1787815411.4091709}
+{"event": "step_start", "step_id": "nav_login", "action": "navigate", "description": "Go to the login screen", "risk": "safe", "ts": 1787815411.409416}
+{"event": "step_start", "step_id": "type_user", "action": "type", "description": "Enter teller ID", "risk": "safe", "ts": 1787815411.447754}
+{"event": "locator_resolved", "step_id": "type_user", "strategy": "dom_path", "ts": 1787815411.4587379}
+{"event": "step_start", "step_id": "type_pass", "action": "type", "description": "Enter password", "risk": "safe", "ts": 1787815411.5267048}
+{"event": "locator_resolved", "step_id": "type_pass", "strategy": "dom_path", "ts": 1787815411.5305998}
+{"event": "step_start", "step_id": "click_login", "action": "click", "description": "Click Log On", "risk": "safe", "ts": 1787815411.542209}
+{"event": "locator_resolved", "step_id": "click_login", "strategy": "text_anchor", "ts": 1787815411.545244}
+{"event": "wait_for", "step_id": "click_login", "met": true, "ts": 1787815411.6982121}

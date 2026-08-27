@@ -1,0 +1,49 @@
+# Illustrative only -- see k8s/README.md. Not applied to a cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: console
+  labels: { app: console }
+spec:
+  replicas: 1  # see k8s/README.md's note on why a live Surface pins an
+               # in-flight handoff to whichever replica opened it today --
+               # the honest limitation this design carries at replicas>1.
+  selector:
+    matchLabels: { app: console }
+  template:
+    metadata:
+      labels: { app: console }
+    spec:
+      containers:
+        - name: console
+          image: bankbrain:latest
+          command: ["uvicorn", "bankbrain.console.app:app", "--host", "0.0.0.0", "--port", "8001"]
+          ports: [{ containerPort: 8001 }]
+          env:
+            - { name: LEGACYCORE_URL, value: "http://legacycore:8000" }
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: { name: bankbrain-anthropic, key: api-key }
+          resources:
+            requests: { cpu: "250m", memory: "512Mi" }  # headless Chromium is the cost driver here
+            limits: { cpu: "1", memory: "1Gi" }
+---
+# Sketch only, not part of this Deployment: if replay volume ever justified
+# decoupling "an agent asked for X" from "a worker executed X," a pool of
+# these -- fed by a work queue -- is where it would go (see k8s/README.md).
+# There is no queue in this repo; this is commented out on purpose.
+#
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: replay-worker
+# spec:
+#   replicas: 3
+#   selector: { matchLabels: { app: replay-worker } }
+#   template:
+#     metadata: { labels: { app: replay-worker } }
+#     spec:
+#       containers:
+#         - name: replay-worker
+#           image: bankbrain:latest
+#           command: ["bankbrain", "worker"]  # would poll a queue, not exist today

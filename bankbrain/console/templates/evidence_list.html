@@ -1,0 +1,12 @@
+{% extends "_layout.html" %}
+{% block content %}
+<h1>Evidence</h1>
+<div class="card">
+  <table>
+    <tr><th>Kind</th><th>Run</th></tr>
+    {% for r in runs %}
+    <tr><td>{{ r.kind }}</td><td><a href="/evidence/{{ r.kind }}/{{ r.run_id }}">{{ r.run_id }}</a></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
